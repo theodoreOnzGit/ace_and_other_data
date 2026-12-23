@@ -15,3 +15,17 @@ rebuilt on every run. Test tools only, linux x86_64, built on Ubuntu 24.04.
 
 After any change to `crates/petir`, run `./rebuild.sh`, commit here and update
 the submodule pointer. CI fails if `petir.tree` does not match.
+
+## `references/`: full-length OpenMC runs
+
+One file per ICSBEP deck of `upstream/mit-crpg-benchmarks` (394), recorded on
+GitHub Actions on 2026-12-23 (outram-park-backend run 51373652852) with the
+binaries above: 10000 particles, 25 inactive and 100 active batches, seed 1,
+one thread, ENDF/B-VIII.0 HDF5, resonance scattering (rvs) on. The first line
+of each file records that provenance.
+
+Each holds, per batch, `k` and the SHA-256 of the fission bank and next source,
+then the final estimators (`combined` mean and standard deviation, the paired
+estimators, and the global tallies). They serve bit parity now and statistical
+V&V later (delta tracking, optimisations). Written by
+`dump_parity.py --full`; do not edit by hand.
