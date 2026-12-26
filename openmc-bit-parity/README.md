@@ -11,6 +11,14 @@ rebuilt on every run. Test tools only, linux x86_64, built on Ubuntu 24.04.
 | `shim/` | its source; PETIR is `crates/petir` of outram-park-backend | AGPL-3.0-only |
 | `petir.tree` | git hashes of the PETIR source the `.so` was built from | |
 
+| `libtally_tap.so` | the Şeker fingerprint's tally tap, built from `outram-mc-libs`' `tally_tap.c` (`tally_tap.sha256` is that source's hash) | AGPL-3.0-only |
+| `install/` | OpenMC's install prefix from the same build: `include/`, `lib/` (`libfmt.a`, `libpugixml.a`, cmake files, a link to `libopenmc.so`) and `bin/openmc` | MIT; fmt MIT, pugixml MIT |
+
+Use these instead of compiling. One `libopenmc.so` serves both runs: plain for
+system libm, with `LD_PRELOAD=libpetir_libm_shim.so` for PETIR maths. To compile
+a C++ harness, set `OPENMC_PREFIX=install`. Run `install/bin/openmc` with
+`LD_LIBRARY_PATH` set to this folder.
+
 `libopenmc.so` needs HDF5 1.10, libpng16 and libgomp at run time.
 
 After any change to `crates/petir`, run `./rebuild.sh`, commit here and update
